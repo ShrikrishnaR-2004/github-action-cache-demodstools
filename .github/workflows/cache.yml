@@ -1,0 +1,28 @@
+name: Cache Demo
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Cache step
+      - name: Cache dependencies
+        id: cache-step
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: cache-5825e7e
+
+      # Required assignment step
+      - name: prime-cache-5825e7e
+        run: echo "Cache hit? -> ${{ steps.cache-step.outputs.cache-hit }}"
+
+      # Install something (example dependency)
+      - name: Install dependencies
+        run: npm install
